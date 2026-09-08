@@ -26,4 +26,5 @@
 - グレイズゲージ・ボーナス状態（倍率+2倍、弾速低下）の実装
 - 演出面の強化（グレイズ時の光エフェクト、連続グレイズでの効果音変化、高倍率時の画面エフェクト）
 - リザルト画面（背景未実装）、ボス、複数敵、スキル、アイテムなど未実装要素の追加
-<img width="2560" height="1392" alt="スクリーンショット 2026-09-08 161133" src="https://github.com/user-attachments/assets/05918b4a-bd6d-4df8-82ab-e00af96beeb9" />
+<img width="1282" height="1312" alt="スクリーンショット 2026-09-08 161054" src="https://github.com/user-attachments/assets/c17e0245-17d0-49a9-b686-198e047e7569" />
+
