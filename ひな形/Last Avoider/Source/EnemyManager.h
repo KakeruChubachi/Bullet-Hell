@@ -12,7 +12,7 @@ public:
 private:
 	int spawnTimer;
 	int phaseNumber;
-	int spawnIntervals[3];
-	int phaseMaxNumber;
+	static constexpr int phaseMaxNumber = 3;
+	int spawnIntervals[phaseMaxNumber];// 各フェーズの出現待ち（前フェーズ出現からのフレーム数）
 };
 

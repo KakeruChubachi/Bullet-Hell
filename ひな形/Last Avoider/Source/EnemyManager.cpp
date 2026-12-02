@@ -10,7 +10,6 @@ EnemyManager::EnemyManager()
 	spawnIntervals[0] = 60;
 	spawnIntervals[1] = 60*15;
 	spawnIntervals[2] = 60*25;
-	phaseMaxNumber = 3;
 }
 
 EnemyManager::~EnemyManager()
@@ -19,10 +18,10 @@ EnemyManager::~EnemyManager()
 
 void EnemyManager::Update()
 {
-	spawnTimer++;
-	if (spawnTimer >= spawnIntervals[phaseNumber])
+	if (phaseNumber < phaseMaxNumber)
 	{
-		if (phaseNumber < phaseMaxNumber)
+		spawnTimer++;
+		if (spawnTimer >= spawnIntervals[phaseNumber])
 		{
 			phaseNumber++;
 			if (phaseNumber == 1)
@@ -48,9 +47,9 @@ void EnemyManager::Update()
 				new Enemy(700, 200, 52);
 				new Enemy(900, 200, 52);
 			}
-				
+			spawnTimer = 0;
 		}
-		spawnTimer = 0;
+		
 	}
 }
 
