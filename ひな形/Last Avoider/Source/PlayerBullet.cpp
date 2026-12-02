@@ -19,7 +19,7 @@ PlayerBullet::PlayerBullet(float sx, float sy, float vx, float vy, float bulletS
 	y = sy;
 	velocityX = vx;
 	velocityY = vy;
-	size = bulletSize;
+	widthSize = bulletSize;
 	isActive = true;
 }
 
@@ -30,13 +30,18 @@ PlayerBullet::~PlayerBullet()
 void PlayerBullet::Update()
 {
 	if(!isActive)return;
+	if (Screen::HEIGHT < y || y + heightSize < 0 || Screen::WIDTH < x || x + widthSize < 0)
+	{
+		DestroyMe();
+		return;
+	}
 
 	x += velocityX;
 	y += velocityY;
 	float bulletCenterX, bulletCenterY;
-	bulletCenterX = x + 13.0 / 2.0;
-	bulletCenterY = y + 37.0 / 2.0;
-	float BulletRadius = 37 / 2.0f;
+	bulletCenterX = x + widthSize / 2.0;
+	bulletCenterY = y + heightSize / 2.0;
+	float BulletRadius = heightSize / 2.0f;
 	for (Enemy* e : FindGameObjects<Enemy>()) {
 
 		if (e->IsHit(bulletCenterX, bulletCenterY, BulletRadius))
@@ -44,13 +49,6 @@ void PlayerBullet::Update()
 			DestroyMe();
 			return;
 		}
-	}
-	
-	// 画面外に出たら非アクティブにする
-	if (x < 0 || x > Screen::WIDTH || y < 0 || y > Screen::HEIGHT)
-	{
-		isActive = false;
-		DestroyMe();
 	}
 }
 

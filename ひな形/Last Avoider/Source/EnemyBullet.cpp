@@ -2,6 +2,7 @@
 #include"Player.h"
 #include"Score.h"
 #include"Grazed.h"
+#include"Screen.h"
 
 EnemyBullet::EnemyBullet()
 {
@@ -20,7 +21,7 @@ EnemyBullet::EnemyBullet(float sx, float sy, float vx, float vy, float bulletSiz
 	y = sy;
 	velocityX = vx;
 	velocityY = vy;
-	size = bulletSize;
+	widthSize = bulletSize;
 	isActive = true;
 }
 
@@ -31,16 +32,21 @@ EnemyBullet::~EnemyBullet()
 void EnemyBullet::Update()
 {
 	if (!isActive)return;
+	if(Screen::HEIGHT < y || y + heightSize < 0 || Screen::WIDTH < x || x + widthSize < 0)
+	{
+		DestroyMe();
+		return;
+	}
 
 	x += velocityX;
 	y += velocityY;
 	float bulletCenterX, bulletCenterY;
-	bulletCenterX = x + 13.0 / 2.0;
-	bulletCenterY = y + 57.0 / 2.0;
+	bulletCenterX = x + widthSize / 2.0;
+	bulletCenterY = y + heightSize / 2.0;
 
 	Player* p = FindGameObject<Player>();
 	if (p == nullptr) return;   // © ’Ç‰ÁFPlayer‚ªŒ©‚Â‚©‚ç‚È‚¢ê‡‚Í‰½‚à‚µ‚È‚¢
-	float BulletRadius = 13 / 2.0f;
+	float BulletRadius = widthSize / 2.0f;
 
 	if (p->IsHit(bulletCenterX, bulletCenterY, BulletRadius))
 	{
@@ -61,12 +67,12 @@ void EnemyBullet::Draw()
 bool EnemyBullet::CheckGraze(float px, float py, float grazerad)
 {
 	float bulletCenterX, bulletCenterY,bulletRadius;
-	bulletCenterX = x + 13.0 / 2.0;
-	bulletCenterY = y + 57.0 / 2.0;
+	bulletCenterX = x + widthSize / 2.0;
+	bulletCenterY = y + heightSize / 2.0;
 	float dx = px -  bulletCenterX;
 	float dy = py - bulletCenterY;
 	float distance = dx * dx + dy * dy;
-	bulletRadius = 13.0 / 2.0;
+	bulletRadius = widthSize / 2.0;
 	float radsum = grazerad + bulletRadius;
 	if (distance < radsum * radsum)
 	{

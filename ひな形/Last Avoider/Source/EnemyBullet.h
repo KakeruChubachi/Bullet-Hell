@@ -18,7 +18,8 @@ private:
 	int hImage;
 	float velocityX;
 	float velocityY;
-	float size;
+	float heightSize = 57.0f;
+	float widthSize = 13.0f;
 	bool isActive = true;
 	bool isGrazed = false;
 };

@@ -8,7 +8,8 @@ private:
 	int hImage;
 	float velocityX;
 	float velocityY;
-	float size;
+	float heightSize = 37.0f;
+	float widthSize = 13.0f;
 	bool isActive = true;
 public:
 	PlayerBullet();
@@ -19,6 +20,7 @@ public:
 	bool IsActive() { return isActive; }
 	float GetX() { return x; }
 	float GetY() { return y; }
-	float GetSize() { return size; }
+	float GetHeight() { return heightSize; }
+	float GetWidth() { return widthSize; }
 };
 
